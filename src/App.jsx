@@ -17,27 +17,25 @@ import Dashboard from './components/Dashboard';
 import Transactions from './components/Transactions';
 import Budgets from './components/Budgets';
 import Goals from './components/Goals';
-import { initialBudgets, initialTransactions, initialGoals } from './utils/demoData';
-
 function App() {
-  // Load initial state from LocalStorage or use fallback mock data
+  // Load initial state from LocalStorage or start empty
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') || 'dark';
   });
   
   const [transactions, setTransactions] = useState(() => {
     const saved = localStorage.getItem('transactions');
-    return saved ? JSON.parse(saved) : initialTransactions;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [budgets, setBudgets] = useState(() => {
     const saved = localStorage.getItem('budgets');
-    return saved ? JSON.parse(saved) : initialBudgets;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [goals, setGoals] = useState(() => {
     const saved = localStorage.getItem('goals');
-    return saved ? JSON.parse(saved) : initialGoals;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -60,12 +58,14 @@ function App() {
     localStorage.setItem('goals', JSON.stringify(goals));
   }, [goals]);
 
-  // Reset to demo data
-  const handleResetDemoData = () => {
-    if (window.confirm('Are you sure you want to reset all data to the default demo data?')) {
-      setTransactions(initialTransactions);
-      setBudgets(initialBudgets);
-      setGoals(initialGoals);
+  // Clear all data
+  const handleClearData = () => {
+    if (window.confirm('Are you sure you want to clear all data and start fresh?')) {
+      localStorage.removeItem('transactions');
+      localStorage.removeItem('budgets');
+      localStorage.removeItem('goals');
+      
+      window.location.reload();
     }
   };
 
@@ -191,7 +191,7 @@ function App() {
 
           <button 
             className="theme-toggle-btn" 
-            onClick={handleResetDemoData}
+            onClick={handleClearData}
             style={{ 
               backgroundColor: 'rgba(239, 68, 68, 0.05)', 
               borderColor: 'rgba(239, 68, 68, 0.2)',
@@ -199,7 +199,7 @@ function App() {
             }}
           >
             <RefreshCw size={16} />
-            <span>Reset Demo Data</span>
+            <span>Clear All Data</span>
           </button>
         </div>
       </aside>

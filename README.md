@@ -34,9 +34,9 @@ Built with modern design philosophies including **glassmorphism**, dynamic dark/
   - Beautiful visual presentation featuring backdrop-filters, custom color palettes, and theme transition switches.
   - Fully responsive grid layouts adjusting cleanly across mobile, tablet, and widescreen desktop displays.
 
-- **💾 LocalStorage Sync & Demo Mode**:
+- **💾 LocalStorage Sync & Clear Data**:
   - State changes are persisted across page reloads.
-  - A **Reset Demo Data** option lets you load a rich mock dataset to test-drive features instantly.
+  - A **Clear All Data** option lets you wipe all transactions, budgets, and goals to start completely fresh.
 
 ---
 
