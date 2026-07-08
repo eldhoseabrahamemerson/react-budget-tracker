@@ -17,6 +17,20 @@ import Dashboard from './components/Dashboard';
 import Transactions from './components/Transactions';
 import Budgets from './components/Budgets';
 import Goals from './components/Goals';
+const initialBudgets = [
+  { category: 'Food & Dining', limit: 5000, color: '#f97316' },
+  { category: 'Shopping', limit: 3000, color: '#eab308' },
+  { category: 'Housing & Rent', limit: 15000, color: '#6366f1' },
+  { category: 'Transportation', limit: 2000, color: '#a855f7' },
+  { category: 'Utilities', limit: 4000, color: '#0ea5e9' },
+  { category: 'Entertainment', limit: 3000, color: '#ec4899' },
+  { category: 'Health & Fitness', limit: 2000, color: '#14b8a6' },
+  { category: 'Education', limit: 5000, color: '#3b82f6' },
+  { category: 'Travel', limit: 6000, color: '#f43f5e' },
+  { category: 'Investments', limit: 10000, color: '#10b981' },
+  { category: 'Miscellaneous', limit: 1000, color: '#64748b' }
+];
+
 function App() {
   // Load initial state from LocalStorage or start empty
   const [theme, setTheme] = useState(() => {
@@ -30,7 +44,7 @@ function App() {
 
   const [budgets, setBudgets] = useState(() => {
     const saved = localStorage.getItem('budgets');
-    return saved ? JSON.parse(saved) : [];
+    return saved ? JSON.parse(saved) : initialBudgets;
   });
 
   const [goals, setGoals] = useState(() => {

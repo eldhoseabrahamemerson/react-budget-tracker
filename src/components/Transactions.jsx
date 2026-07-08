@@ -31,8 +31,27 @@ function Transactions({ transactions, setTransactions, budgets }) {
   const [formCategory, setFormCategory] = useState('');
   const [formNotes, setFormNotes] = useState('');
 
+  // Standard default categories in case budgets are empty or user has a stale session
+  const defaultExpenseCategories = [
+    'Food & Dining',
+    'Shopping',
+    'Housing & Rent',
+    'Transportation',
+    'Utilities',
+    'Entertainment',
+    'Health & Fitness',
+    'Education',
+    'Travel',
+    'Investments',
+    'Miscellaneous'
+  ];
+
   // Categories list based on transaction type
-  const expenseCategories = budgets.map(b => b.category);
+  const expenseCategories = useMemo(() => {
+    const uniqueCats = new Set([...defaultExpenseCategories, ...budgets.map(b => b.category)]);
+    return Array.from(uniqueCats);
+  }, [budgets]);
+  
   const incomeCategories = ['Salary', 'Freelance', 'Investments', 'Gifts', 'Refunds', 'Other'];
 
   // Handle switching form type
